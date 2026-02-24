@@ -55,22 +55,14 @@ function icrfw_activation() {
 
 	/* Premium includes */
 	if ( file_exists( ICRFW_INCLUDES . 'premium/class-icrfw-import-export.php' ) ) {
-		require_once ICRFW_INCLUDES . 'ilghera-notice/class-ilghera-notice.php';
-		require_once ICRFW_INCLUDES . 'premium/class-icrfw-import-export.php';
+				require_once ICRFW_INCLUDES . 'premium/class-icrfw-import-export.php';
 		require_once ICRFW_INCLUDES . 'premium/class-icrfw-reports.php';
 		require_once ICRFW_INCLUDES . 'premium/class-icrfw-takeback-pro.php';
 		require_once ICRFW_INCLUDES . 'premium/class-icrfw-dashboard.php';
 		require_once ICRFW_INCLUDES . 'premium/class-icrfw-bulk-edit.php';
 
 		/* Register product with ilGhera Notice */
-		Ilghera_Notice::get_instance()->add_product(
-			array(
-				'name'   => 'ilGhera Contributo RAEE for WooCommerce - Premium',
-				'slug'   => 'ilghera-contributo-raee-for-woocommerce-premium',
-				'sign'   => 'icrfw',
-				'domain' => 'ilghera-contributo-raee-for-woocommerce',
-			)
-		);
+		
 	}
 
 	/**
@@ -173,83 +165,3 @@ function icrfw_plugin_activation() {
 	set_transient( 'icrfw_activation_redirect', true, 30 );
 }
 
-/**
- * Premium version update checker
- */
-if ( file_exists( plugin_dir_path( __FILE__ ) . 'plugin-update-checker/plugin-update-checker.php' ) ) {
-
-	require plugin_dir_path( __FILE__ ) . 'plugin-update-checker/plugin-update-checker.php';
-	use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
-
-	$icrfw_update_checker = PucFactory::buildUpdateChecker(
-		'https://www.ilghera.com/wp-update-server-2/?action=get_metadata&slug=ilghera-contributo-raee-for-woocommerce-premium',
-		__FILE__,
-		'ilghera-contributo-raee-for-woocommerce-premium'
-	);
-
-	$icrfw_update_checker->addQueryArgFilter( 'icrfw_secure_update_check' );
-
-	/**
-	 * PUC Secure update check
-	 *
-	 * @param array $query_args the parameters.
-	 *
-	 * @return array
-	 */
-	function icrfw_secure_update_check( $query_args ) {
-		$key = base64_encode( get_option( 'icrfw-premium-key' ) );
-
-		if ( $key ) {
-			$query_args['premium-key'] = $key;
-		}
-
-		return $query_args;
-	}
-
-	/**
-	 * Update message for premium users
-	 *
-	 * @param array  $plugin_data the plugin metadata.
-	 * @param object $response    metadata about the available plugin update.
-	 *
-	 * @return void
-	 */
-	function icrfw_update_message( $plugin_data, $response ) {
-		$message = null;
-		$key     = get_option( 'icrfw-premium-key' );
-
-		if ( ! $key ) {
-			$message = sprintf(
-				/* translators: %s admin URL */
-				__( 'Per ricevere aggiornamenti devi inserire la tua <b>Premium Key</b> nelle <a href="%sadmin.php/?page=icrfw-settings">impostazioni del plugin</a>.', 'icrfw' ),
-				admin_url()
-			);
-		} else {
-			$decoded_key = explode( '|', base64_decode( $key ) );
-
-			if ( isset( $decoded_key[1] ) ) {
-				$bought_date = gmdate( 'd-m-Y', strtotime( $decoded_key[1] ) );
-				$limit       = strtotime( $bought_date . ' + 365 day' );
-				$now         = strtotime( 'today' );
-
-				if ( $limit < $now ) {
-					$message = __( 'Sembra che la tua <strong>Premium Key</strong> sia scaduta.', 'icrfw' );
-				}
-			}
-		}
-
-		$allowed = array(
-			'b'      => array(),
-			'strong' => array(),
-			'a'      => array(
-				'href'   => array(),
-				'target' => array(),
-			),
-		);
-
-		if ( $message ) {
-			echo '<br><span class="icrfw-alert">' . wp_kses( $message, $allowed ) . '</span>';
-		}
-	}
-	add_action( 'in_plugin_update_message-ilghera-contributo-raee-for-woocommerce-premium/ilghera-contributo-raee-for-woocommerce.php', 'icrfw_update_message', 10, 2 );
-}
