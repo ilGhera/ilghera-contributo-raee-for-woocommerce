@@ -30,10 +30,6 @@ class ICRFW_Product {
 		add_action( 'woocommerce_product_data_panels', array( $this, 'raee_tab_content' ) );
 		add_action( 'woocommerce_process_product_meta', array( $this, 'save_raee_data' ) );
 
-		/* Variable products */
-		add_action( 'woocommerce_variation_options', array( $this, 'variation_options' ), 10, 3 );
-		add_action( 'woocommerce_save_product_variation', array( $this, 'save_variation_data' ), 10, 2 );
-
 		/* Product list columns */
 		add_filter( 'manage_edit-product_columns', array( $this, 'add_raee_column' ), 20 );
 		add_action( 'manage_product_posts_custom_column', array( $this, 'render_raee_column' ), 10, 2 );
@@ -57,7 +53,7 @@ class ICRFW_Product {
 	 */
 	public function add_raee_tab( $tabs ) {
 		$tabs['raee'] = array(
-			'label'    => __( 'RAEE', 'icrfw' ),
+			'label'    => __( 'RAEE', 'ilghera-contributo-raee-for-woocommerce' ),
 			'target'   => 'raee_product_data',
 			'class'    => array( 'show_if_simple', 'show_if_variable', 'show_if_external' ),
 			'priority' => 80,
@@ -77,7 +73,6 @@ class ICRFW_Product {
 		$product_id = $post->ID;
 		$category   = get_post_meta( $product_id, '_icrfw_category', true );
 		$override   = get_post_meta( $product_id, '_icrfw_rate_override', true );
-		$exempt     = get_post_meta( $product_id, '_icrfw_exempt', true );
 		$categories = ICRFW_Rates::get_categories();
 
 		wp_nonce_field( 'icrfw_save_product_meta', 'icrfw_product_nonce' );
@@ -85,9 +80,9 @@ class ICRFW_Product {
 		<div id="raee_product_data" class="panel woocommerce_options_panel">
 			<div class="options_group">
 				<p class="form-field">
-					<label for="_icrfw_category"><?php esc_html_e( 'Categoria RAEE', 'icrfw' ); ?></label>
+					<label for="_icrfw_category"><?php esc_html_e( 'Categoria RAEE', 'ilghera-contributo-raee-for-woocommerce' ); ?></label>
 					<select id="_icrfw_category" name="_icrfw_category" class="select short">
-						<option value=""><?php esc_html_e( '— Nessuna —', 'icrfw' ); ?></option>
+						<option value=""><?php esc_html_e( '— Nessuna —', 'ilghera-contributo-raee-for-woocommerce' ); ?></option>
 						<?php foreach ( $categories as $code => $name ) : ?>
 							<option value="<?php echo esc_attr( $code ); ?>" <?php selected( $category, $code ); ?>>
 								<?php echo esc_html( $code . ' - ' . $name ); ?>
@@ -95,7 +90,7 @@ class ICRFW_Product {
 						<?php endforeach; ?>
 					</select>
 					<?php
-					echo wc_help_tip( __( 'Seleziona la categoria RAEE per questo prodotto. Verrà applicato l\'eco-contributo corrispondente.', 'icrfw' ) );
+					echo wc_help_tip( __( 'Seleziona la categoria RAEE per questo prodotto. Verrà applicato l\'eco-contributo corrispondente.', 'ilghera-contributo-raee-for-woocommerce' ) );
 					?>
 				</p>
 
@@ -104,40 +99,30 @@ class ICRFW_Product {
 					$default_rate = ICRFW_Rates::get_rate_for_category( $category, 0 );
 					?>
 					<p class="form-field icrfw-current-rate">
-						<label><?php esc_html_e( 'Tariffa corrente', 'icrfw' ); ?></label>
+						<label><?php esc_html_e( 'Tariffa corrente', 'ilghera-contributo-raee-for-woocommerce' ); ?></label>
 						<span class="icrfw-rate-display">
 							<?php
-							echo esc_html(
-								sprintf(
-									/* translators: %s: formatted rate */
-									__( '%s per unità', 'icrfw' ),
-									wc_price( $default_rate )
-								)
-							);
+							echo wp_kses_post( wc_price( $default_rate ) );
+							echo ' ' . esc_html__( 'per unità', 'ilghera-contributo-raee-for-woocommerce' );
 							?>
 						</span>
 					</p>
 				<?php endif; ?>
 
 				<p class="form-field">
-					<label for="_icrfw_rate_override"><?php esc_html_e( 'Tariffa personalizzata', 'icrfw' ); ?></label>
-					<input type="text" id="_icrfw_rate_override" name="_icrfw_rate_override" value="<?php echo esc_attr( $override ); ?>" class="short wc_input_price" placeholder="<?php esc_attr_e( 'Usa tariffa predefinita', 'icrfw' ); ?>">
+					<label for="_icrfw_rate_override"><?php esc_html_e( 'Tariffa personalizzata', 'ilghera-contributo-raee-for-woocommerce' ); ?></label>
+					<input type="text" id="_icrfw_rate_override" name="_icrfw_rate_override" value="<?php echo esc_attr( $override ); ?>" class="short wc_input_price" placeholder="<?php esc_attr_e( 'Usa tariffa predefinita', 'ilghera-contributo-raee-for-woocommerce' ); ?>">
 					<?php
-					echo wc_help_tip( __( 'Inserisci una tariffa personalizzata per questo prodotto. Lascia vuoto per usare la tariffa predefinita della categoria.', 'icrfw' ) );
+					echo wc_help_tip( __( 'Inserisci una tariffa personalizzata per questo prodotto. Lascia vuoto per usare la tariffa predefinita della categoria.', 'ilghera-contributo-raee-for-woocommerce' ) );
 					?>
 				</p>
 
-				<p class="form-field">
-					<label for="_icrfw_exempt"><?php esc_html_e( 'Esente da eco-contributo', 'icrfw' ); ?></label>
-					<input type="checkbox" id="_icrfw_exempt" name="_icrfw_exempt" value="yes" <?php checked( $exempt, 'yes' ); ?>>
-					<span class="description"><?php esc_html_e( 'Questo prodotto non è soggetto a eco-contributo RAEE.', 'icrfw' ); ?></span>
-				</p>
 			</div>
 
 			<div class="options_group">
 				<p class="form-field">
 					<span class="description">
-						<strong><?php esc_html_e( 'Categorie RAEE:', 'icrfw' ); ?></strong><br>
+						<strong><?php esc_html_e( 'Categorie RAEE:', 'ilghera-contributo-raee-for-woocommerce' ); ?></strong><br>
 						<?php foreach ( $categories as $code => $name ) : ?>
 							<strong><?php echo esc_html( $code ); ?>:</strong> <?php echo esc_html( $name ); ?> - <?php echo esc_html( ICRFW_Rates::get_category_description( $code ) ); ?><br>
 						<?php endforeach; ?>
@@ -171,44 +156,8 @@ class ICRFW_Product {
 		} else {
 			delete_post_meta( $post_id, '_icrfw_rate_override' );
 		}
-
-		/* Exempt */
-		$exempt = isset( $_POST['_icrfw_exempt'] ) ? 'yes' : 'no';
-		update_post_meta( $post_id, '_icrfw_exempt', $exempt );
 	}
 
-	/**
-	 * Variation options
-	 *
-	 * @param int     $loop           Variation loop index.
-	 * @param array   $variation_data Variation data.
-	 * @param WP_Post $variation      Variation post object.
-	 *
-	 * @return void
-	 */
-	public function variation_options( $loop, $variation_data, $variation ) {
-		$variation_id = $variation->ID;
-		$exempt       = get_post_meta( $variation_id, '_icrfw_exempt', true );
-		?>
-		<label class="tips" data-tip="<?php esc_attr_e( 'Esente da eco-contributo RAEE', 'icrfw' ); ?>">
-			<?php esc_html_e( 'Esente RAEE', 'icrfw' ); ?>
-			<input type="checkbox" class="checkbox variable_icrfw_exempt" name="_icrfw_variation_exempt[<?php echo esc_attr( $loop ); ?>]" <?php checked( $exempt, 'yes' ); ?>>
-		</label>
-		<?php
-	}
-
-	/**
-	 * Save variation data
-	 *
-	 * @param int $variation_id Variation ID.
-	 * @param int $i            Variation loop index.
-	 *
-	 * @return void
-	 */
-	public function save_variation_data( $variation_id, $i ) {
-		$exempt = isset( $_POST['_icrfw_variation_exempt'][ $i ] ) ? 'yes' : 'no';
-		update_post_meta( $variation_id, '_icrfw_exempt', $exempt );
-	}
 
 	/**
 	 * Add RAEE column to products list
@@ -223,7 +172,7 @@ class ICRFW_Product {
 		foreach ( $columns as $key => $value ) {
 			$new_columns[ $key ] = $value;
 			if ( 'price' === $key ) {
-				$new_columns['raee'] = __( 'RAEE', 'icrfw' );
+				$new_columns['raee'] = __( 'RAEE', 'ilghera-contributo-raee-for-woocommerce' );
 			}
 		}
 
@@ -244,11 +193,8 @@ class ICRFW_Product {
 		}
 
 		$category = get_post_meta( $post_id, '_icrfw_category', true );
-		$exempt   = get_post_meta( $post_id, '_icrfw_exempt', true );
 
-		if ( 'yes' === $exempt ) {
-			echo '<span class="icrfw-exempt-badge">' . esc_html__( 'Esente', 'icrfw' ) . '</span>';
-		} elseif ( $category ) {
+		if ( $category ) {
 			$rate = ICRFW_Rates::get_rate_for_category( $category, $post_id );
 			echo '<span class="icrfw-category-badge" data-category="' . esc_attr( $category ) . '">' . esc_html( $category ) . '</span>';
 			echo '<br><small>' . wp_kses_post( wc_price( $rate ) ) . '</small>';
@@ -270,12 +216,12 @@ class ICRFW_Product {
 		foreach ( $categories as $code => $name ) {
 			$bulk_actions[ 'icrfw_set_' . strtolower( $code ) ] = sprintf(
 				/* translators: %s: category code and name */
-				__( 'RAEE: Assegna %s', 'icrfw' ),
+				__( 'RAEE: Assegna %s', 'ilghera-contributo-raee-for-woocommerce' ),
 				$code . ' - ' . $name
 			);
 		}
 
-		$bulk_actions['icrfw_remove_category'] = __( 'RAEE: Rimuovi categoria', 'icrfw' );
+		$bulk_actions['icrfw_remove_category'] = __( 'RAEE: Rimuovi categoria', 'ilghera-contributo-raee-for-woocommerce' );
 
 		return $bulk_actions;
 	}
@@ -338,7 +284,7 @@ class ICRFW_Product {
 				'<div class="notice notice-success is-dismissible"><p>%s</p></div>',
 				sprintf(
 					/* translators: 1: number of products 2: category */
-					esc_html( _n( '%1$d prodotto assegnato alla categoria RAEE %2$s.', '%1$d prodotti assegnati alla categoria RAEE %2$s.', $count, 'icrfw' ) ),
+					esc_html( _n( '%1$d prodotto assegnato alla categoria RAEE %2$s.', '%1$d prodotti assegnati alla categoria RAEE %2$s.', $count, 'ilghera-contributo-raee-for-woocommerce' ) ),
 					esc_html( $count ),
 					esc_html( $category )
 				)
@@ -352,7 +298,7 @@ class ICRFW_Product {
 				'<div class="notice notice-success is-dismissible"><p>%s</p></div>',
 				sprintf(
 					/* translators: %d: number of products */
-					esc_html( _n( 'Categoria RAEE rimossa da %d prodotto.', 'Categoria RAEE rimossa da %d prodotti.', $count, 'icrfw' ) ),
+					esc_html( _n( 'Categoria RAEE rimossa da %d prodotto.', 'Categoria RAEE rimossa da %d prodotti.', $count, 'ilghera-contributo-raee-for-woocommerce' ) ),
 					esc_html( $count )
 				)
 			);
@@ -377,10 +323,10 @@ class ICRFW_Product {
 		<fieldset class="inline-edit-col-right">
 			<div class="inline-edit-col">
 				<label class="inline-edit-group">
-					<span class="title"><?php esc_html_e( 'RAEE', 'icrfw' ); ?></span>
+					<span class="title"><?php esc_html_e( 'RAEE', 'ilghera-contributo-raee-for-woocommerce' ); ?></span>
 					<select name="_icrfw_category">
-						<option value=""><?php esc_html_e( '— Nessuna modifica —', 'icrfw' ); ?></option>
-						<option value="remove"><?php esc_html_e( '— Rimuovi —', 'icrfw' ); ?></option>
+						<option value=""><?php esc_html_e( '— Nessuna modifica —', 'ilghera-contributo-raee-for-woocommerce' ); ?></option>
+						<option value="remove"><?php esc_html_e( '— Rimuovi —', 'ilghera-contributo-raee-for-woocommerce' ); ?></option>
 						<?php foreach ( $categories as $code => $name ) : ?>
 							<option value="<?php echo esc_attr( $code ); ?>">
 								<?php echo esc_html( $code . ' - ' . $name ); ?>
@@ -443,18 +389,6 @@ class ICRFW_Product {
 	}
 
 	/**
-	 * Check if product is exempt
-	 *
-	 * @param int $product_id Product ID.
-	 *
-	 * @return bool
-	 */
-	public static function is_exempt( $product_id ) {
-		$exempt = get_post_meta( $product_id, '_icrfw_exempt', true );
-		return 'yes' === $exempt;
-	}
-
-	/**
 	 * Get product RAEE data
 	 *
 	 * @param int $product_id Product ID.
@@ -464,10 +398,9 @@ class ICRFW_Product {
 	public static function get_raee_data( $product_id ) {
 		$category = get_post_meta( $product_id, '_icrfw_category', true );
 		$override = get_post_meta( $product_id, '_icrfw_rate_override', true );
-		$exempt   = get_post_meta( $product_id, '_icrfw_exempt', true );
 
 		$rate = 0;
-		if ( $category && 'yes' !== $exempt ) {
+		if ( $category ) {
 			$rate = ICRFW_Rates::get_rate_for_category( $category, $product_id );
 		}
 
@@ -475,7 +408,6 @@ class ICRFW_Product {
 			'category'      => $category,
 			'category_name' => $category ? ICRFW_Rates::get_category_name( $category ) : '',
 			'rate_override' => $override,
-			'exempt'        => 'yes' === $exempt,
 			'rate'          => $rate,
 		);
 	}

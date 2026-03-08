@@ -79,7 +79,7 @@ class ICRFW {
 	 */
 	public function plugin_action_links( $links ) {
 		$plugin_links = array(
-			'<a href="' . esc_url( admin_url( 'admin.php?page=icrfw-settings' ) ) . '">' . esc_html__( 'Impostazioni', 'icrfw' ) . '</a>',
+			'<a href="' . esc_url( admin_url( 'admin.php?page=icrfw-settings' ) ) . '">' . esc_html__( 'Impostazioni', 'ilghera-contributo-raee-for-woocommerce' ) . '</a>',
 		);
 
 		return array_merge( $plugin_links, $links );
@@ -96,8 +96,8 @@ class ICRFW {
 	public function plugin_row_meta( $links, $file ) {
 		if ( ICRFW_BASENAME === $file ) {
 			$row_meta = array(
-				'docs'    => '<a href="' . esc_url( 'https://www.ilghera.com/documentation/ilghera-contributo-raee-for-woocommerce/' ) . '" target="_blank">' . esc_html__( 'Documentazione', 'icrfw' ) . '</a>',
-				'support' => '<a href="' . esc_url( 'https://www.ilghera.com/support/' ) . '" target="_blank">' . esc_html__( 'Supporto', 'icrfw' ) . '</a>',
+				'docs'    => '<a href="' . esc_url( 'https://www.ilghera.com/documentation/ilghera-contributo-raee-for-woocommerce/' ) . '" target="_blank">' . esc_html__( 'Documentazione', 'ilghera-contributo-raee-for-woocommerce' ) . '</a>',
+				'support' => '<a href="' . esc_url( 'https://www.ilghera.com/support/' ) . '" target="_blank">' . esc_html__( 'Supporto', 'ilghera-contributo-raee-for-woocommerce' ) . '</a>',
 			);
 
 			return array_merge( $links, $row_meta );

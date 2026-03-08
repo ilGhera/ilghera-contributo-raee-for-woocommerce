@@ -79,27 +79,10 @@ class ICRFW_Cart {
 			$product_id = $cart_item['product_id'];
 			$quantity   = $cart_item['quantity'];
 
-			/* For variations, check both variation and parent */
-			if ( isset( $cart_item['variation_id'] ) && $cart_item['variation_id'] > 0 ) {
-				$variation_id = $cart_item['variation_id'];
-
-				/* Check if variation is exempt */
-				if ( ICRFW_Product::is_exempt( $variation_id ) ) {
-					continue;
-				}
-
-				/* Variations inherit category from parent product */
-			}
-
-			/* Check if product is exempt */
-			if ( ICRFW_Product::is_exempt( $product_id ) ) {
-				continue;
-			}
-
 			/* Get RAEE data */
 			$raee_data = ICRFW_Product::get_raee_data( $product_id );
 
-			if ( empty( $raee_data['category'] ) || $raee_data['exempt'] ) {
+			if ( empty( $raee_data['category'] ) ) {
 				continue;
 			}
 
@@ -123,7 +106,7 @@ class ICRFW_Cart {
 		}
 
 		if ( $total_fee > 0 ) {
-			$fee_label  = get_option( 'icrfw-fee-label', __( 'Eco-contributo RAEE', 'icrfw' ) );
+			$fee_label  = get_option( 'icrfw-fee-label', __( 'Eco-contributo RAEE', 'ilghera-contributo-raee-for-woocommerce' ) );
 			$is_taxable = 'yes' === get_option( 'icrfw-fee-taxable', 'no' );
 
 			$cart->add_fee( $fee_label, $total_fee, $is_taxable );
@@ -168,7 +151,7 @@ class ICRFW_Cart {
 		$product_id = $values['product_id'];
 		$raee_data  = ICRFW_Product::get_raee_data( $product_id );
 
-		if ( ! empty( $raee_data['category'] ) && ! $raee_data['exempt'] ) {
+		if ( ! empty( $raee_data['category'] ) ) {
 			$item->update_meta_data( '_icrfw_category', $raee_data['category'] );
 			$item->update_meta_data( '_icrfw_rate', $raee_data['rate'] );
 		}
@@ -200,6 +183,11 @@ class ICRFW_Cart {
 	 * @return void
 	 */
 	private function display_fee_details( $context = 'cart' ) {
+		/* Check if plugin is enabled */
+		if ( ! get_option( 'icrfw-enabled', 1 ) ) {
+			return;
+		}
+
 		$fee_details = WC()->session->get( 'icrfw_fee_details', array() );
 
 		if ( empty( $fee_details ) ) {
@@ -215,15 +203,15 @@ class ICRFW_Cart {
 		<tr class="icrfw-fee-details">
 			<td colspan="2">
 				<details class="icrfw-details">
-					<summary><?php esc_html_e( 'Dettaglio eco-contributo RAEE', 'icrfw' ); ?></summary>
+					<summary><?php esc_html_e( 'Dettaglio eco-contributo RAEE', 'ilghera-contributo-raee-for-woocommerce' ); ?></summary>
 					<table class="icrfw-details-table">
 						<thead>
 							<tr>
-								<th><?php esc_html_e( 'Prodotto', 'icrfw' ); ?></th>
-								<th><?php esc_html_e( 'Cat.', 'icrfw' ); ?></th>
-								<th><?php esc_html_e( 'Tariffa', 'icrfw' ); ?></th>
-								<th><?php esc_html_e( 'Qtà', 'icrfw' ); ?></th>
-								<th><?php esc_html_e( 'Totale', 'icrfw' ); ?></th>
+								<th><?php esc_html_e( 'Prodotto', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
+								<th><?php esc_html_e( 'Cat.', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
+								<th><?php esc_html_e( 'Tariffa', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
+								<th><?php esc_html_e( 'Qtà', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
+								<th><?php esc_html_e( 'Totale', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -260,9 +248,9 @@ class ICRFW_Cart {
 		}
 		?>
 		<div class="icrfw-order-data">
-			<h3><?php esc_html_e( 'Eco-contributo RAEE', 'icrfw' ); ?></h3>
+			<h3><?php esc_html_e( 'Eco-contributo RAEE', 'ilghera-contributo-raee-for-woocommerce' ); ?></h3>
 			<p>
-				<strong><?php esc_html_e( 'Totale:', 'icrfw' ); ?></strong>
+				<strong><?php esc_html_e( 'Totale:', 'ilghera-contributo-raee-for-woocommerce' ); ?></strong>
 				<?php echo wp_kses_post( wc_price( $total_fee ) ); ?>
 			</p>
 
@@ -270,11 +258,11 @@ class ICRFW_Cart {
 				<table class="widefat striped">
 					<thead>
 						<tr>
-							<th><?php esc_html_e( 'Prodotto', 'icrfw' ); ?></th>
-							<th><?php esc_html_e( 'Categoria', 'icrfw' ); ?></th>
-							<th><?php esc_html_e( 'Tariffa', 'icrfw' ); ?></th>
-							<th><?php esc_html_e( 'Qtà', 'icrfw' ); ?></th>
-							<th><?php esc_html_e( 'Totale', 'icrfw' ); ?></th>
+							<th><?php esc_html_e( 'Prodotto', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
+							<th><?php esc_html_e( 'Categoria', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
+							<th><?php esc_html_e( 'Tariffa', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
+							<th><?php esc_html_e( 'Qtà', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
+							<th><?php esc_html_e( 'Totale', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
 						</tr>
 					</thead>
 					<tbody>
@@ -314,9 +302,9 @@ class ICRFW_Cart {
 		$fee_details = $order->get_meta( '_icrfw_fee_details' );
 
 		if ( $plain_text ) {
-			echo "\n" . esc_html__( 'Eco-contributo RAEE', 'icrfw' ) . "\n";
+			echo "\n" . esc_html__( 'Eco-contributo RAEE', 'ilghera-contributo-raee-for-woocommerce' ) . "\n";
 			echo '================================' . "\n";
-			echo esc_html__( 'Totale:', 'icrfw' ) . ' ' . wp_strip_all_tags( wc_price( $total_fee ) ) . "\n";
+			echo esc_html__( 'Totale:', 'ilghera-contributo-raee-for-woocommerce' ) . ' ' . wp_strip_all_tags( wc_price( $total_fee ) ) . "\n";
 
 			if ( ! empty( $fee_details ) && is_array( $fee_details ) ) {
 				echo "\n";
@@ -329,9 +317,9 @@ class ICRFW_Cart {
 		} else {
 			?>
 			<div class="icrfw-email-section" style="margin-bottom: 20px; padding: 15px; background-color: #f8f8f8; border-left: 3px solid #0073aa;">
-				<h3 style="margin-top: 0; color: #0073aa;"><?php esc_html_e( 'Eco-contributo RAEE', 'icrfw' ); ?></h3>
+				<h3 style="margin-top: 0; color: #0073aa;"><?php esc_html_e( 'Eco-contributo RAEE', 'ilghera-contributo-raee-for-woocommerce' ); ?></h3>
 				<p style="margin: 0;">
-					<strong><?php esc_html_e( 'Totale eco-contributo:', 'icrfw' ); ?></strong>
+					<strong><?php esc_html_e( 'Totale eco-contributo:', 'ilghera-contributo-raee-for-woocommerce' ); ?></strong>
 					<?php echo wp_kses_post( wc_price( $total_fee ) ); ?>
 				</p>
 
@@ -339,9 +327,9 @@ class ICRFW_Cart {
 					<table style="width: 100%; margin-top: 10px; border-collapse: collapse;">
 						<thead>
 							<tr style="background-color: #e9e9e9;">
-								<th style="text-align: left; padding: 5px;"><?php esc_html_e( 'Prodotto', 'icrfw' ); ?></th>
-								<th style="text-align: center; padding: 5px;"><?php esc_html_e( 'Cat.', 'icrfw' ); ?></th>
-								<th style="text-align: right; padding: 5px;"><?php esc_html_e( 'Importo', 'icrfw' ); ?></th>
+								<th style="text-align: left; padding: 5px;"><?php esc_html_e( 'Prodotto', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
+								<th style="text-align: center; padding: 5px;"><?php esc_html_e( 'Cat.', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
+								<th style="text-align: right; padding: 5px;"><?php esc_html_e( 'Importo', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -363,7 +351,61 @@ class ICRFW_Cart {
 				<?php endif; ?>
 
 				<p style="margin: 10px 0 0 0; font-size: 0.9em; color: #666;">
-					<?php esc_html_e( 'L\'eco-contributo RAEE è destinato al finanziamento del sistema di raccolta e riciclaggio dei rifiuti di apparecchiature elettriche ed elettroniche (RAEE), in conformità con la normativa italiana.', 'icrfw' ); ?>
+					<?php esc_html_e( 'L\'eco-contributo RAEE è destinato al finanziamento del sistema di raccolta e riciclaggio dei rifiuti di apparecchiature elettriche ed elettroniche (RAEE), in conformità con la normativa italiana.', 'ilghera-contributo-raee-for-woocommerce' ); ?>
+				</p>
+			</div>
+			<?php
+
+			/* Add takeback info if requested (premium only) */
+			if ( function_exists( 'icrfw_is_premium' ) && icrfw_is_premium() ) {
+				$this->add_takeback_info_to_email( $order, $sent_to_admin, $plain_text );
+			}
+		}
+	}
+
+	/**
+	 * Add takeback info to order emails
+	 *
+	 * @param WC_Order $order         Order object.
+	 * @param bool     $sent_to_admin Whether email is sent to admin.
+	 * @param bool     $plain_text    Whether email is plain text.
+	 *
+	 * @return void
+	 */
+	private function add_takeback_info_to_email( $order, $sent_to_admin, $plain_text ) {
+		$takeback_requested = $order->get_meta( '_icrfw_takeback_requested' );
+
+		if ( 'yes' !== $takeback_requested ) {
+			return;
+		}
+
+		$description = $order->get_meta( '_icrfw_takeback_description' );
+
+		if ( $plain_text ) {
+			echo "\n" . esc_html__( 'Ritiro 1:1 RAEE', 'ilghera-contributo-raee-for-woocommerce' ) . "\n";
+			echo '================================' . "\n";
+			echo esc_html__( 'È stato richiesto il ritiro gratuito del vecchio apparecchio.', 'ilghera-contributo-raee-for-woocommerce' ) . "\n";
+			if ( $description ) {
+				echo esc_html__( 'Apparecchio da ritirare:', 'ilghera-contributo-raee-for-woocommerce' ) . ' ' . esc_html( $description ) . "\n";
+			}
+		} else {
+			?>
+			<div class="icrfw-email-section" style="margin-bottom: 20px; padding: 15px; background-color: #fff8e5; border-left: 3px solid #f0ad4e;">
+				<h3 style="margin-top: 0; color: #d68000;"><?php esc_html_e( 'Ritiro 1:1 RAEE', 'ilghera-contributo-raee-for-woocommerce' ); ?></h3>
+				<p style="margin: 0;">
+					<span style="display: inline-block; background-color: #28a745; color: #fff; padding: 2px 8px; border-radius: 3px; font-size: 12px; margin-right: 10px;">
+						<?php esc_html_e( 'Richiesto', 'ilghera-contributo-raee-for-woocommerce' ); ?>
+					</span>
+					<?php esc_html_e( 'È stato richiesto il ritiro gratuito del vecchio apparecchio.', 'ilghera-contributo-raee-for-woocommerce' ); ?>
+				</p>
+				<?php if ( $description ) : ?>
+					<p style="margin: 10px 0 0 0;">
+						<strong><?php esc_html_e( 'Apparecchio da ritirare:', 'ilghera-contributo-raee-for-woocommerce' ); ?></strong><br>
+						<?php echo esc_html( $description ); ?>
+					</p>
+				<?php endif; ?>
+				<p style="margin: 10px 0 0 0; font-size: 0.9em; color: #666;">
+					<?php esc_html_e( 'Il cliente verrà contattato per organizzare il ritiro al momento della consegna.', 'ilghera-contributo-raee-for-woocommerce' ); ?>
 				</p>
 			</div>
 			<?php
@@ -386,12 +428,12 @@ class ICRFW_Cart {
 		}
 		?>
 		<div class="icrfw-thankyou-info">
-			<h2><?php esc_html_e( 'Eco-contributo RAEE', 'icrfw' ); ?></h2>
+			<h2><?php esc_html_e( 'Eco-contributo RAEE', 'ilghera-contributo-raee-for-woocommerce' ); ?></h2>
 			<p>
 				<?php
 				printf(
 					/* translators: %s: total fee */
-					esc_html__( 'Questo ordine include un eco-contributo RAEE di %s destinato al finanziamento del sistema di raccolta e riciclaggio dei rifiuti di apparecchiature elettriche ed elettroniche.', 'icrfw' ),
+					esc_html__( 'Questo ordine include un eco-contributo RAEE di %s destinato al finanziamento del sistema di raccolta e riciclaggio dei rifiuti di apparecchiature elettriche ed elettroniche.', 'ilghera-contributo-raee-for-woocommerce' ),
 					wp_kses_post( wc_price( $total_fee ) )
 				);
 				?>
@@ -428,7 +470,7 @@ class ICRFW_Cart {
 		foreach ( WC()->cart->get_cart() as $cart_item ) {
 			$product_id = $cart_item['product_id'];
 
-			if ( ICRFW_Product::has_raee_category( $product_id ) && ! ICRFW_Product::is_exempt( $product_id ) ) {
+			if ( ICRFW_Product::has_raee_category( $product_id ) ) {
 				return true;
 			}
 		}

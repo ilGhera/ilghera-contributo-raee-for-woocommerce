@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin name: ilGhera Contributo RAEE for WooCommerce
- * Plugin URI: https://www.ilghera.com/product/ilghera-contributo-raee-for-woocommerce/
+ * Plugin URI: https://wordpress.org/plugins/ilghera-contributo-raee-for-woocommerce/
  * Description: Gestione dell'eco-contributo RAEE (Rifiuti di Apparecchiature Elettriche ed Elettroniche) per WooCommerce, conforme alla normativa italiana.
  * Author: ilGhera
  *
@@ -10,11 +10,12 @@
  * Stable tag: 1.0.0
  * Author URI: https://ilghera.com
  * Requires at least: 6.0
- * Tested up to: 6.8
+ * Tested up to: 6.9
+ * Requires Plugins: woocommerce
  * WC requires at least: 8.0
  * WC tested up to: 9
  * Requires PHP: 8.0
- * Text Domain: icrfw
+ * Text Domain: ilghera-contributo-raee-for-woocommerce
  * Domain Path: /languages
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -50,16 +51,22 @@ function icrfw_activation() {
 	require_once ICRFW_INCLUDES . 'class-icrfw-product.php';
 	require_once ICRFW_INCLUDES . 'class-icrfw-cart.php';
 	require_once ICRFW_INCLUDES . 'class-icrfw-admin.php';
-	require_once ICRFW_INCLUDES . 'class-icrfw-takeback.php';
 	require_once ICRFW_INCLUDES . 'class-icrfw.php';
 
-	/* Premium includes */
-	if ( file_exists( ICRFW_INCLUDES . 'premium/class-icrfw-import-export.php' ) ) {
-				require_once ICRFW_INCLUDES . 'premium/class-icrfw-import-export.php';
-		require_once ICRFW_INCLUDES . 'premium/class-icrfw-reports.php';
-		require_once ICRFW_INCLUDES . 'premium/class-icrfw-takeback-pro.php';
-		require_once ICRFW_INCLUDES . 'premium/class-icrfw-dashboard.php';
-		require_once ICRFW_INCLUDES . 'premium/class-icrfw-bulk-edit.php';
+	/* Premium includes - skip if forcing free mode for testing */
+	$force_free = defined( 'ICRFW_FORCE_FREE' ) && ICRFW_FORCE_FREE;
+
+	if ( ! $force_free && file_exists( ICRFW_INCLUDES . 'premium/class-icrfw-rates-manager.php' ) ) {
+				require_once ICRFW_INCLUDES . 'premium/class-icrfw-rates-manager.php';
+		require_once ICRFW_INCLUDES . 'premium/class-icrfw-takeback.php';
+
+		/* Future premium classes */
+		if ( file_exists( ICRFW_INCLUDES . 'premium/class-icrfw-reports.php' ) ) {
+			require_once ICRFW_INCLUDES . 'premium/class-icrfw-reports.php';
+		}
+		if ( file_exists( ICRFW_INCLUDES . 'premium/class-icrfw-import-export.php' ) ) {
+			require_once ICRFW_INCLUDES . 'premium/class-icrfw-import-export.php';
+		}
 
 		/* Register product with ilGhera Notice */
 		
@@ -92,8 +99,15 @@ function icrfw_activation() {
 			);
 
 			if ( in_array( $screen->base, $allowed_screens, true ) || ( isset( $screen->id ) && 'product' === $screen->id ) ) {
+				/* Vendor scripts */
+				wp_enqueue_script( 'tzcheckbox', ICRFW_URI . 'js/tzCheckbox/jquery.tzCheckbox/jquery.tzCheckbox.js', array( 'jquery' ), ICRFW_VERSION . '.1', false );
+
+				/* Vendor styles */
+				wp_enqueue_style( 'tzcheckbox-style', ICRFW_URI . 'js/tzCheckbox/jquery.tzCheckbox/jquery.tzCheckbox.css', array(), ICRFW_VERSION );
+
+				/* Plugin scripts and styles */
 				wp_enqueue_style( 'icrfw-admin-style', ICRFW_URI . 'css/icrfw-admin-style.css', array(), ICRFW_VERSION );
-				wp_enqueue_script( 'icrfw-admin-script', ICRFW_URI . 'js/icrfw-admin.js', array( 'jquery' ), ICRFW_VERSION, true );
+				wp_enqueue_script( 'icrfw-admin-script', ICRFW_URI . 'js/icrfw-admin.js', array( 'jquery', 'tzcheckbox' ), ICRFW_VERSION, true );
 
 				wp_localize_script(
 					'icrfw-admin-script',
@@ -107,12 +121,26 @@ function icrfw_activation() {
 		}
 	}
 
+	/**
+	 * Check if premium version is active
+	 *
+	 * To test free version during development, add to wp-config.php:
+	 * define( 'ICRFW_FORCE_FREE', true );
+	 *
+	 * @return bool
+	 */
+	function icrfw_is_premium() {
+		/* Allow forcing free mode for testing */
+		if ( defined( 'ICRFW_FORCE_FREE' ) && ICRFW_FORCE_FREE ) {
+			return false;
+		}
+
+		return class_exists( 'ICRFW_Rates_Manager' );
+	}
+
 	/* Enqueue scripts */
 	add_action( 'wp_enqueue_scripts', 'icrfw_load_scripts' );
 	add_action( 'admin_enqueue_scripts', 'icrfw_load_admin_scripts' );
-
-	/* Load text domain */
-	load_plugin_textdomain( 'icrfw', false, dirname( ICRFW_BASENAME ) . '/languages/' );
 }
 add_action( 'plugins_loaded', 'icrfw_activation', 1 );
 
@@ -128,7 +156,7 @@ function icrfw_woocommerce_required_notice() {
 			<?php
 			printf(
 				/* translators: 1: Plugin name 2: WooCommerce */
-				esc_html__( '%1$s richiede %2$s per funzionare.', 'icrfw' ),
+				esc_html__( '%1$s richiede %2$s per funzionare.', 'ilghera-contributo-raee-for-woocommerce' ),
 				'<strong>ilGhera Contributo RAEE for WooCommerce</strong>',
 				'<strong>WooCommerce</strong>'
 			);

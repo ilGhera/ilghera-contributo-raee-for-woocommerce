@@ -3,7 +3,7 @@ Contributors: ilghera
 Donate link: https://www.ilghera.com/
 Tags: woocommerce, raee, weee, eco-contributo, rifiuti elettronici
 Requires at least: 6.0
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 8.0
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -22,10 +22,8 @@ Gestione dell'eco-contributo RAEE (Rifiuti di Apparecchiature Elettriche ed Elet
 * **Calcolo automatico** - L'eco-contributo viene calcolato automaticamente nel carrello e checkout
 * **Metabox prodotto** - Tab dedicata nelle impostazioni prodotto per assegnare categoria e tariffa
 * **Tariffe personalizzabili** - Possibilità di sovrascrivere la tariffa per singolo prodotto
-* **Ritiro 1:1** - Gestione della richiesta di ritiro gratuito del vecchio apparecchio
 * **Bulk actions** - Assegnazione rapida della categoria RAEE a più prodotti
 * **HPOS compatibile** - Pieno supporto per High-Performance Order Storage di WooCommerce
-* **Email di notifica** - Notifica automatica per le richieste di ritiro 1:1
 
 = Categorie RAEE supportate =
 
@@ -39,12 +37,11 @@ Gestione dell'eco-contributo RAEE (Rifiuti di Apparecchiature Elettriche ed Elet
 
 La [versione Premium](https://www.ilghera.com/product/ilghera-contributo-raee-for-woocommerce/) include funzionalità aggiuntive:
 
-* Import/Export CSV delle tariffe
+* Gestione tariffe (aggiungi, modifica, elimina)
+* Ritiro 1:1 nel checkout con notifica
 * Report per dichiarazioni ai consorzi
+* Export CSV dei report
 * Export PDF dei report
-* Tracking delle richieste di ritiro
-* Dashboard con statistiche
-* Bulk edit avanzato
 * Supporto prioritario
 
 = Documentazione =
@@ -93,7 +90,7 @@ Il ritiro 1:1 è un diritto del consumatore previsto dal D.Lgs. 49/2014. Al mome
 
 = Le tariffe sono già configurate? =
 
-Sì, il plugin viene fornito con le tariffe Erion precaricate. Puoi modificarle o aggiungerne di nuove dalla pagina delle impostazioni.
+Sì, il plugin viene fornito con le tariffe Erion precaricate. Nella versione Premium puoi modificarle o aggiungerne di nuove dalla pagina delle impostazioni.
 
 = Posso impostare una tariffa diversa per un singolo prodotto? =
 
@@ -126,10 +123,11 @@ Sì, puoi marcare un prodotto come "Esente da eco-contributo" nelle impostazioni
 * Tariffe Erion precaricate
 * Calcolo automatico eco-contributo
 * Metabox prodotto con tab RAEE
-* Gestione ritiro 1:1
 * Bulk actions per assegnazione categoria
 * Compatibilità HPOS
-* Email notifica ritiro
+* [Premium] Gestione tariffe (aggiungi/modifica/elimina)
+* [Premium] Ritiro 1:1 nel checkout
+* [Premium] Report per dichiarazioni ai consorzi
 
 == Upgrade Notice ==
 
