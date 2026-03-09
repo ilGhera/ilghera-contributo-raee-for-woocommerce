@@ -204,7 +204,7 @@ class ICRFW_Admin {
 		</p>
 
 		<?php if ( false ) : ?>
-			<!-- Add/Edit form  -->
+			<!-- Add/Edit form (Premium only) -->
 			<div class="icrfw-rate-form-container" style="margin-bottom: 20px;">
 				<h4><?php esc_html_e( 'Aggiungi/Modifica tariffa', 'ilghera-contributo-raee-for-woocommerce' ); ?></h4>
 				<form id="icrfw-rate-form" method="post">
@@ -336,7 +336,7 @@ class ICRFW_Admin {
 	}
 
 	/**
-	 * Takeback tab 
+	 * Takeback tab (Premium only)
 	 *
 	 * @return void
 	 */
@@ -401,7 +401,7 @@ class ICRFW_Admin {
 	}
 
 	/**
-	 * Reports tab 
+	 * Reports tab (Premium only)
 	 *
 	 * @return void
 	 */
