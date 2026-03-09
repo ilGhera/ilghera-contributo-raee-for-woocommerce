@@ -54,10 +54,13 @@ class ICRFW_Admin {
 		/* Get current tab */
 		$current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'general';
 
-
+		/* Get options */
+		
 		?>
 		<div class="wrap icrfw-settings">
 			<h1><?php esc_html_e( 'ilGhera Contributo RAEE for WooCommerce', 'ilghera-contributo-raee-for-woocommerce' ); ?></h1>
+
+			
 
 			<!-- Tabs -->
 			<h2 class="nav-tab-wrapper">
@@ -425,13 +428,8 @@ class ICRFW_Admin {
 	 * @return void
 	 */
 	public function save_settings() {
-		/* General settings */
+				/* General settings */
 		if ( isset( $_POST['icrfw-general-submit'], $_POST['icrfw-general-nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['icrfw-general-nonce'] ) ), 'icrfw-save-general' ) ) {
-			/* Verify user capability */
-			if ( ! current_user_can( 'manage_woocommerce' ) ) {
-				return;
-			}
-
 			$enabled     = isset( $_POST['icrfw-enabled'] ) ? 1 : 0;
 			$fee_label   = isset( $_POST['icrfw-fee-label'] ) ? sanitize_text_field( wp_unslash( $_POST['icrfw-fee-label'] ) ) : '';
 			$fee_taxable = isset( $_POST['icrfw-fee-taxable'] ) ? sanitize_text_field( wp_unslash( $_POST['icrfw-fee-taxable'] ) ) : 'no';
@@ -445,11 +443,6 @@ class ICRFW_Admin {
 
 		/* Takeback settings */
 		if ( isset( $_POST['icrfw-takeback-submit'], $_POST['icrfw-takeback-nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['icrfw-takeback-nonce'] ) ), 'icrfw-save-takeback' ) ) {
-			/* Verify user capability */
-			if ( ! current_user_can( 'manage_woocommerce' ) ) {
-				return;
-			}
-
 			$takeback_enabled = isset( $_POST['icrfw-takeback-enabled'] ) ? 1 : 0;
 			$takeback_text    = isset( $_POST['icrfw-takeback-text'] ) ? sanitize_text_field( wp_unslash( $_POST['icrfw-takeback-text'] ) ) : '';
 			$takeback_info    = isset( $_POST['icrfw-takeback-info'] ) ? wp_kses_post( wp_unslash( $_POST['icrfw-takeback-info'] ) ) : '';
