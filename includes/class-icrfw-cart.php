@@ -304,14 +304,14 @@ class ICRFW_Cart {
 		if ( $plain_text ) {
 			echo "\n" . esc_html__( 'Eco-contributo RAEE', 'ilghera-contributo-raee-for-woocommerce' ) . "\n";
 			echo '================================' . "\n";
-			echo esc_html__( 'Totale:', 'ilghera-contributo-raee-for-woocommerce' ) . ' ' . wp_strip_all_tags( wc_price( $total_fee ) ) . "\n";
+			echo esc_html__( 'Totale:', 'ilghera-contributo-raee-for-woocommerce' ) . ' ' . esc_html( wp_strip_all_tags( wc_price( $total_fee ) ) ) . "\n";
 
 			if ( ! empty( $fee_details ) && is_array( $fee_details ) ) {
 				echo "\n";
 				foreach ( $fee_details as $detail ) {
 					echo esc_html( $detail['product_name'] ) . ' (' . esc_html( $detail['category'] ) . '): ';
-					echo esc_html( $detail['quantity'] ) . ' x ' . wp_strip_all_tags( wc_price( $detail['rate'] ) );
-					echo ' = ' . wp_strip_all_tags( wc_price( $detail['subtotal'] ) ) . "\n";
+					echo esc_html( $detail['quantity'] ) . ' x ' . esc_html( wp_strip_all_tags( wc_price( $detail['rate'] ) ) );
+					echo ' = ' . esc_html( wp_strip_all_tags( wc_price( $detail['subtotal'] ) ) ) . "\n";
 				}
 			}
 		} else {
@@ -357,9 +357,7 @@ class ICRFW_Cart {
 			<?php
 
 			/* Add takeback info if requested (premium only) */
-			if ( function_exists( 'icrfw_is_premium' ) && icrfw_is_premium() ) {
-				$this->add_takeback_info_to_email( $order, $sent_to_admin, $plain_text );
-			}
+			
 		}
 	}
 

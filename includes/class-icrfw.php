@@ -117,14 +117,9 @@ class ICRFW {
 		if ( ! $screen || 'product' !== $screen->id ) {
 			return;
 		}
-		?>
-		<style>
-			#woocommerce-product-data ul.wc-tabs li.raee_options a::before {
-				content: "\f463";
-				font-family: dashicons;
-			}
-		</style>
-		<?php
+
+		$custom_css = '#woocommerce-product-data ul.wc-tabs li.raee_options a::before { content: "\f463"; font-family: dashicons; }';
+		wp_add_inline_style( 'icrfw-admin-style', $custom_css );
 	}
 
 	/**
@@ -136,28 +131,7 @@ class ICRFW {
 		return (bool) get_option( 'icrfw-enabled', 1 );
 	}
 
-	/**
-	 * Check if premium version is active
-	 *
-	 * @return bool
-	 */
-	public static function is_premium() {
-		return file_exists( ICRFW_INCLUDES . 'premium/class-icrfw-import-export.php' );
-	}
-
-	/**
-	 * Check if premium license is valid
-	 *
-	 * @return bool
-	 */
-	public static function is_license_valid() {
-		$key = get_option( 'icrfw-premium-key' );
-
-		if ( empty( $key ) ) {
-			return false;
-		}
-
-		$decoded_key = explode( '|', base64_decode( $key ) );
+				$decoded_key = explode( '|', base64_decode( $key ) );
 
 		if ( ! isset( $decoded_key[1] ) ) {
 			return false;

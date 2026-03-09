@@ -357,7 +357,17 @@ class ICRFW_Product {
 			return;
 		}
 
-		/* Check nonce (WooCommerce sets this) */
+		/* Verify nonce - WooCommerce inline edit uses woocommerce_quick_edit_nonce */
+		if ( ! isset( $_POST['woocommerce_quick_edit_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['woocommerce_quick_edit_nonce'] ) ), 'woocommerce_quick_edit_nonce' ) ) {
+			return;
+		}
+
+		/* Verify user capability */
+		if ( ! current_user_can( 'edit_product', $post_id ) ) {
+			return;
+		}
+
+		/* Check if our field is set */
 		if ( ! isset( $_POST['_icrfw_category'] ) ) {
 			return;
 		}

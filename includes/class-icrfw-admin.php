@@ -53,12 +53,7 @@ class ICRFW_Admin {
 	public function settings_page() {
 		/* Get current tab */
 		$current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'general';
-		$is_premium  = function_exists( 'icrfw_is_premium' ) && icrfw_is_premium();
 
-		/* Redirect to general tab if trying to access premium-only tabs in free version */
-		if ( ! $is_premium && in_array( $current_tab, array( 'takeback', 'reports' ), true ) ) {
-			$current_tab = 'general';
-		}
 
 		/* Get options */
 		$premium_key = get_option( 'icrfw-premium-key' );
@@ -66,7 +61,7 @@ class ICRFW_Admin {
 		<div class="wrap icrfw-settings">
 			<h1><?php esc_html_e( 'ilGhera Contributo RAEE for WooCommerce', 'ilghera-contributo-raee-for-woocommerce' ); ?></h1>
 
-			<?php if ( $is_premium ) : ?>
+			<?php if ( false ) : ?>
 				<!-- Premium key form -->
 				<form method="post" action="">
 					<table class="form-table icrfw-premium-key-table">
@@ -93,7 +88,7 @@ class ICRFW_Admin {
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=icrfw-settings&tab=rates' ) ); ?>" class="nav-tab <?php echo 'rates' === $current_tab ? 'nav-tab-active' : ''; ?>">
 					<?php esc_html_e( 'Tariffe', 'ilghera-contributo-raee-for-woocommerce' ); ?>
 				</a>
-				<?php if ( $is_premium ) : ?>
+				<?php if ( false ) : ?>
 					<a href="<?php echo esc_url( admin_url( 'admin.php?page=icrfw-settings&tab=takeback' ) ); ?>" class="nav-tab <?php echo 'takeback' === $current_tab ? 'nav-tab-active' : ''; ?>">
 						<?php esc_html_e( 'Ritiro 1:1', 'ilghera-contributo-raee-for-woocommerce' ); ?>
 					</a>
@@ -110,12 +105,12 @@ class ICRFW_Admin {
 						$this->rates_tab();
 						break;
 					case 'takeback':
-						if ( $is_premium ) {
+						if ( false ) {
 							$this->takeback_tab();
 						}
 						break;
 					case 'reports':
-						if ( $is_premium ) {
+						if ( false ) {
 							$this->reports_tab();
 						}
 						break;
@@ -220,14 +215,13 @@ class ICRFW_Admin {
 	private function rates_tab() {
 		$rates      = ICRFW_Rates::get_all();
 		$categories = ICRFW_Rates::get_categories();
-		$is_premium = function_exists( 'icrfw_is_premium' ) && icrfw_is_premium();
 		?>
 		<h3><?php esc_html_e( 'Tariffe RAEE', 'ilghera-contributo-raee-for-woocommerce' ); ?></h3>
 		<p class="description">
 			<?php esc_html_e( 'Le tariffe sono precaricate con i valori Erion.', 'ilghera-contributo-raee-for-woocommerce' ); ?>
 		</p>
 
-		<?php if ( $is_premium ) : ?>
+		<?php if ( false ) : ?>
 			<!-- Add/Edit form (Premium only) -->
 			<div class="icrfw-rate-form-container" style="margin-bottom: 20px;">
 				<h4><?php esc_html_e( 'Aggiungi/Modifica tariffa', 'ilghera-contributo-raee-for-woocommerce' ); ?></h4>
@@ -315,7 +309,7 @@ class ICRFW_Admin {
 					<th><?php esc_html_e( 'Consorzio', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
 					<th><?php esc_html_e( 'Decorrenza', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
 					<th><?php esc_html_e( 'Scadenza', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
-					<?php if ( $is_premium ) : ?>
+					<?php if ( false ) : ?>
 						<th><?php esc_html_e( 'Azioni', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
 					<?php endif; ?>
 				</tr>
@@ -323,7 +317,7 @@ class ICRFW_Admin {
 			<tbody>
 				<?php if ( empty( $rates ) ) : ?>
 					<tr>
-						<td colspan="<?php echo $is_premium ? '9' : '8'; ?>"><?php esc_html_e( 'Nessuna tariffa trovata.', 'ilghera-contributo-raee-for-woocommerce' ); ?></td>
+						<td colspan="<?php echo '8'; ?>"><?php esc_html_e( 'Nessuna tariffa trovata.', 'ilghera-contributo-raee-for-woocommerce' ); ?></td>
 					</tr>
 				<?php else : ?>
 					<?php foreach ( $rates as $rate ) : ?>
@@ -339,7 +333,7 @@ class ICRFW_Admin {
 							<td><?php echo esc_html( ucfirst( $rate['consortium'] ) ); ?></td>
 							<td><?php echo esc_html( $rate['effective_date'] ? date_i18n( get_option( 'date_format' ), strtotime( $rate['effective_date'] ) ) : '—' ); ?></td>
 							<td><?php echo esc_html( $rate['expiry_date'] ? date_i18n( get_option( 'date_format' ), strtotime( $rate['expiry_date'] ) ) : '—' ); ?></td>
-							<?php if ( $is_premium ) : ?>
+							<?php if ( false ) : ?>
 								<td>
 									<button type="button" class="button button-small icrfw-edit-rate"
 										data-rate='<?php echo esc_attr( wp_json_encode( $rate ) ); ?>'>

@@ -121,19 +121,7 @@ function icrfw_activation() {
 		}
 	}
 
-	/**
-	 * Check if premium version is active
-	 *
-	 * To test free version during development, add to wp-config.php:
-	 * define( 'ICRFW_FORCE_FREE', true );
-	 *
-	 * @return bool
-	 */
-	function icrfw_is_premium() {
-		/* Allow forcing free mode for testing */
-		if ( defined( 'ICRFW_FORCE_FREE' ) && ICRFW_FORCE_FREE ) {
-			return false;
-		}
+	
 
 		return class_exists( 'ICRFW_Rates_Manager' );
 	}
