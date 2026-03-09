@@ -131,18 +131,6 @@ class ICRFW {
 		return (bool) get_option( 'icrfw-enabled', 1 );
 	}
 
-				$decoded_key = explode( '|', base64_decode( $key ) );
-
-		if ( ! isset( $decoded_key[1] ) ) {
-			return false;
-		}
-
-		$bought_date = gmdate( 'd-m-Y', strtotime( $decoded_key[1] ) );
-		$limit       = strtotime( $bought_date . ' + 365 day' );
-		$now         = strtotime( 'today' );
-
-		return $limit >= $now;
-	}
 
 	/**
 	 * Get RAEE info for order

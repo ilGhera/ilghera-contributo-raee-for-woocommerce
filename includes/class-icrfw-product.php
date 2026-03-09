@@ -145,6 +145,11 @@ class ICRFW_Product {
 			return;
 		}
 
+		/* Verify user capability */
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+
 		/* Category */
 		$category = isset( $_POST['_icrfw_category'] ) ? sanitize_text_field( wp_unslash( $_POST['_icrfw_category'] ) ) : '';
 		update_post_meta( $post_id, '_icrfw_category', $category );

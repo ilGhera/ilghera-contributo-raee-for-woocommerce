@@ -53,25 +53,6 @@ function icrfw_activation() {
 	require_once ICRFW_INCLUDES . 'class-icrfw-admin.php';
 	require_once ICRFW_INCLUDES . 'class-icrfw.php';
 
-	/* Premium includes - skip if forcing free mode for testing */
-	$force_free = defined( 'ICRFW_FORCE_FREE' ) && ICRFW_FORCE_FREE;
-
-	if ( ! $force_free && file_exists( ICRFW_INCLUDES . 'premium/class-icrfw-rates-manager.php' ) ) {
-				require_once ICRFW_INCLUDES . 'premium/class-icrfw-rates-manager.php';
-		require_once ICRFW_INCLUDES . 'premium/class-icrfw-takeback.php';
-
-		/* Future premium classes */
-		if ( file_exists( ICRFW_INCLUDES . 'premium/class-icrfw-reports.php' ) ) {
-			require_once ICRFW_INCLUDES . 'premium/class-icrfw-reports.php';
-		}
-		if ( file_exists( ICRFW_INCLUDES . 'premium/class-icrfw-import-export.php' ) ) {
-			require_once ICRFW_INCLUDES . 'premium/class-icrfw-import-export.php';
-		}
-
-		/* Register product with ilGhera Notice */
-		
-	}
-
 	/**
 	 * Enqueue front-end scripts and styles
 	 *
@@ -119,11 +100,6 @@ function icrfw_activation() {
 				);
 			}
 		}
-	}
-
-	
-
-		return class_exists( 'ICRFW_Rates_Manager' );
 	}
 
 	/* Enqueue scripts */

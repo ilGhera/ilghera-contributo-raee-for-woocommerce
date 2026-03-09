@@ -55,30 +55,9 @@ class ICRFW_Admin {
 		$current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'general';
 
 
-		/* Get options */
-		$premium_key = get_option( 'icrfw-premium-key' );
 		?>
 		<div class="wrap icrfw-settings">
 			<h1><?php esc_html_e( 'ilGhera Contributo RAEE for WooCommerce', 'ilghera-contributo-raee-for-woocommerce' ); ?></h1>
-
-			<?php if ( false ) : ?>
-				<!-- Premium key form -->
-				<form method="post" action="">
-					<table class="form-table icrfw-premium-key-table">
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Premium Key', 'ilghera-contributo-raee-for-woocommerce' ); ?></th>
-							<td>
-								<input type="text" class="regular-text code" name="icrfw-premium-key" value="<?php echo esc_attr( $premium_key ); ?>" placeholder="<?php esc_attr_e( 'Inserisci la tua Premium Key', 'ilghera-contributo-raee-for-woocommerce' ); ?>">
-								<?php wp_nonce_field( 'icrfw-premium-key', 'icrfw-premium-key-nonce' ); ?>
-								<input type="submit" class="button button-primary" value="<?php esc_attr_e( 'Salva', 'ilghera-contributo-raee-for-woocommerce' ); ?>">
-								<p class="description">
-									<?php esc_html_e( 'Aggiungi la tua Premium Key per ricevere aggiornamenti automatici.', 'ilghera-contributo-raee-for-woocommerce' ); ?>
-								</p>
-							</td>
-						</tr>
-					</table>
-				</form>
-			<?php endif; ?>
 
 			<!-- Tabs -->
 			<h2 class="nav-tab-wrapper">
@@ -446,14 +425,13 @@ class ICRFW_Admin {
 	 * @return void
 	 */
 	public function save_settings() {
-		/* Premium key */
-		if ( isset( $_POST['icrfw-premium-key'], $_POST['icrfw-premium-key-nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['icrfw-premium-key-nonce'] ) ), 'icrfw-premium-key' ) ) {
-			$premium_key = sanitize_text_field( wp_unslash( $_POST['icrfw-premium-key'] ) );
-			update_option( 'icrfw-premium-key', $premium_key );
-		}
-
 		/* General settings */
 		if ( isset( $_POST['icrfw-general-submit'], $_POST['icrfw-general-nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['icrfw-general-nonce'] ) ), 'icrfw-save-general' ) ) {
+			/* Verify user capability */
+			if ( ! current_user_can( 'manage_woocommerce' ) ) {
+				return;
+			}
+
 			$enabled     = isset( $_POST['icrfw-enabled'] ) ? 1 : 0;
 			$fee_label   = isset( $_POST['icrfw-fee-label'] ) ? sanitize_text_field( wp_unslash( $_POST['icrfw-fee-label'] ) ) : '';
 			$fee_taxable = isset( $_POST['icrfw-fee-taxable'] ) ? sanitize_text_field( wp_unslash( $_POST['icrfw-fee-taxable'] ) ) : 'no';
@@ -467,6 +445,11 @@ class ICRFW_Admin {
 
 		/* Takeback settings */
 		if ( isset( $_POST['icrfw-takeback-submit'], $_POST['icrfw-takeback-nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['icrfw-takeback-nonce'] ) ), 'icrfw-save-takeback' ) ) {
+			/* Verify user capability */
+			if ( ! current_user_can( 'manage_woocommerce' ) ) {
+				return;
+			}
+
 			$takeback_enabled = isset( $_POST['icrfw-takeback-enabled'] ) ? 1 : 0;
 			$takeback_text    = isset( $_POST['icrfw-takeback-text'] ) ? sanitize_text_field( wp_unslash( $_POST['icrfw-takeback-text'] ) ) : '';
 			$takeback_info    = isset( $_POST['icrfw-takeback-info'] ) ? wp_kses_post( wp_unslash( $_POST['icrfw-takeback-info'] ) ) : '';
