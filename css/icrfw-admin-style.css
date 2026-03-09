@@ -15,30 +15,9 @@
 	margin-bottom: 20px;
 }
 
-.icrfw-premium-key-table {
-	padding: 15px;
-	margin-bottom: 20px;
-}
-
-.icrfw-premium-key-table th {
-	width: 150px;
-}
-
 /* Tabs */
 .icrfw-settings .nav-tab-wrapper {
 	margin-bottom: 20px;
-}
-
-.icrfw-tab-premium {
-	display: inline-block;
-	background-color: #f0ad4e;
-	color: #fff;
-	font-size: 9px;
-	font-weight: 600;
-	padding: 5px 5px 3px;
-	border-radius: 3px;
-	margin-left: 5px;
-	vertical-align: middle;
 }
 
 .icrfw-tab-content {
@@ -206,52 +185,6 @@
 	color: #b32d2e;
 }
 
-/* Premium badge */
-.icrfw.label.label-warning.premium {
-	display: inline-block;
-	margin: 10px 0 0;
-	padding: 7px 14px;
-	font-size: 12px;
-	font-weight: bold;
-	line-height: 1;
-	text-align: center;
-	white-space: nowrap;
-	vertical-align: baseline;
-	border-radius: .25em;
-	background-color: #f0ad4e;
-	cursor: pointer;
-}
-
-.icrfw.label-warning a {
-	color: #ffffff;
-	text-decoration: none;
-}
-
-.icrfw.label-warning a:hover {
-	color: #0073aa;
-}
-
-.go-premium {
-	display: none;
-}
-
-/* Premium locked feature (for preview mockups) */
-.icrfw-premium-locked {
-	position: relative;
-	opacity: 0.6;
-	pointer-events: none;
-}
-
-.icrfw-premium-locked::after {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	background: rgba(255, 255, 255, 0.5);
-}
-
 /* Disabled form fields */
 .icrfw-rate-form-container input:disabled,
 .icrfw-rate-form-container select:disabled,
@@ -273,42 +206,18 @@
 	margin-bottom: 20px;
 }
 
-.icrfw-premium-notice {
-	background: #fff8e5;
-	border: 1px solid #f0ad4e;
-	border-radius: 4px;
-	padding: 15px 20px;
-	margin: 10px 0;
-	display: flex;
-	align-items: center;
-	gap: 15px;
-}
-
-.icrfw-premium-notice p {
-	margin: 0;
-	flex: 1;
-}
-
 /* Form fields consistent width */
 .icrfw-settings .form-table input[type="text"],
 .icrfw-settings .form-table input[type="email"],
 .icrfw-settings .form-table input[type="number"],
 .icrfw-settings .form-table input[type="date"],
-.icrfw-settings .form-table select,
-.icrfw-settings .form-table .chosen-container {
+.icrfw-settings .form-table select {
 	width: 300px;
 	max-width: 100%;
 }
 
 .icrfw-settings .form-table input[type="number"] {
 	width: 100px;
-}
-
-/* Chosen dropdown adjustments */
-.icrfw-settings .chosen-container-single .chosen-single {
-	height: 32px;
-	line-height: 30px;
-	border-radius: 4px;
 }
 
 /* tzCheckbox label alignment */

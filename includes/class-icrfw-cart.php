@@ -356,7 +356,7 @@ class ICRFW_Cart {
 			</div>
 			<?php
 
-			/* Add takeback info if requested (premium only) */
+			/* Add takeback info if requested */
 			
 		}
 	}

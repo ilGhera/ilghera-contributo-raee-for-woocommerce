@@ -3,7 +3,6 @@
  * Rates class
  *
  * Handles read operations for RAEE rates.
- * CRUD operations are in premium/class-icrfw-rates-manager.php
  *
  * @author ilGhera
  * @package ilghera-contributo-raee-for-woocommerce/includes
