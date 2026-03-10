@@ -77,6 +77,10 @@ class ICRFW_Admin {
 					<a href="<?php echo esc_url( admin_url( 'admin.php?page=icrfw-settings&tab=reports' ) ); ?>" class="nav-tab <?php echo 'reports' === $current_tab ? 'nav-tab-active' : ''; ?>">
 						<?php esc_html_e( 'Report', 'ilghera-contributo-raee-for-woocommerce' ); ?>
 					</a>
+				<?php else : ?>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=icrfw-settings&tab=premium' ) ); ?>" class="nav-tab nav-tab-premium <?php echo 'premium' === $current_tab ? 'nav-tab-active' : ''; ?>">
+						<span class="dashicons dashicons-star-filled"></span> <?php esc_html_e( 'Premium', 'ilghera-contributo-raee-for-woocommerce' ); ?>
+					</a>
 				<?php endif; ?>
 			</h2>
 
@@ -94,6 +98,11 @@ class ICRFW_Admin {
 					case 'reports':
 						if ( false ) {
 							$this->reports_tab();
+						}
+						break;
+					case 'premium':
+						if ( ! false ) {
+							$this->premium_tab();
 						}
 						break;
 					default:
@@ -420,6 +429,58 @@ class ICRFW_Admin {
 			<p><?php esc_html_e( 'Funzionalità report in arrivo.', 'ilghera-contributo-raee-for-woocommerce' ); ?></p>
 			<?php
 		}
+	}
+
+	/**
+	 * Premium upsell tab (Free version only)
+	 *
+	 * @return void
+	 */
+	private function premium_tab() {
+		?>
+		<div class="icrfw-premium-upsell">
+			<div class="icrfw-premium-header">
+				<span class="dashicons dashicons-star-filled"></span>
+				<h2><?php esc_html_e( 'Passa alla versione Premium', 'ilghera-contributo-raee-for-woocommerce' ); ?></h2>
+				<p class="description"><?php esc_html_e( 'Sblocca tutte le funzionalità avanzate per gestire al meglio l\'eco-contributo RAEE nel tuo negozio.', 'ilghera-contributo-raee-for-woocommerce' ); ?></p>
+			</div>
+
+			<div class="icrfw-premium-features">
+				<div class="icrfw-feature">
+					<span class="dashicons dashicons-edit"></span>
+					<h3><?php esc_html_e( 'Gestione Tariffe Avanzata', 'ilghera-contributo-raee-for-woocommerce' ); ?></h3>
+					<p><?php esc_html_e( 'Aggiungi, modifica ed elimina tariffe personalizzate. Gestisci tariffe per sottocategoria, consorzio e date di validità.', 'ilghera-contributo-raee-for-woocommerce' ); ?></p>
+				</div>
+
+				<div class="icrfw-feature">
+					<span class="dashicons dashicons-update"></span>
+					<h3><?php esc_html_e( 'Ritiro 1:1', 'ilghera-contributo-raee-for-woocommerce' ); ?></h3>
+					<p><?php esc_html_e( 'Permetti ai tuoi clienti di richiedere il ritiro gratuito del vecchio apparecchio direttamente dal checkout.', 'ilghera-contributo-raee-for-woocommerce' ); ?></p>
+				</div>
+
+				<div class="icrfw-feature">
+					<span class="dashicons dashicons-chart-bar"></span>
+					<h3><?php esc_html_e( 'Report e Statistiche', 'ilghera-contributo-raee-for-woocommerce' ); ?></h3>
+					<p><?php esc_html_e( 'Genera report dettagliati per le dichiarazioni ai consorzi. Esporta i dati in CSV per la contabilità.', 'ilghera-contributo-raee-for-woocommerce' ); ?></p>
+				</div>
+
+				<div class="icrfw-feature">
+					<span class="dashicons dashicons-admin-generic"></span>
+					<h3><?php esc_html_e( 'Supporto Prioritario', 'ilghera-contributo-raee-for-woocommerce' ); ?></h3>
+					<p><?php esc_html_e( 'Accedi al supporto tecnico prioritario e ricevi aggiornamenti automatici direttamente in WordPress.', 'ilghera-contributo-raee-for-woocommerce' ); ?></p>
+				</div>
+			</div>
+
+			<div class="icrfw-premium-cta">
+				<a href="https://www.ilghera.com/product/ilghera-contributo-raee-for-woocommerce-premium/" target="_blank" class="button button-primary button-hero">
+					<?php esc_html_e( 'Acquista Premium', 'ilghera-contributo-raee-for-woocommerce' ); ?>
+				</a>
+				<p class="description">
+					<?php esc_html_e( 'Licenza annuale con aggiornamenti e supporto inclusi.', 'ilghera-contributo-raee-for-woocommerce' ); ?>
+				</p>
+			</div>
+		</div>
+		<?php
 	}
 
 	/**
