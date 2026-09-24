@@ -6,7 +6,7 @@ Requires at least: 6.0
 Tested up to: 7.1
 WC tested up to: 11.1.2
 Requires PHP: 8.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,14 @@ Yes, you can mark a product as "Exempt from eco-fee" in the product settings.
 8. Bulk action for category assignment
 
 == Changelog ==
+
+= 1.0.4 =
+Release Date: 24 September 2026
+
+    * Compatibility: WooCommerce 11.1.2
+    * Bug Fix: textdomain allineato allo slug del plugin (traduzioni da WordPress.org)
+    * Enhancement: sottocategoria RAEE sul prodotto per una tariffa deterministica
+    * Bug Fix: readme e tab Premium elencano solo le funzioni esistenti
 
 = 1.0.3 =
 Release Date: 10 September 2026
