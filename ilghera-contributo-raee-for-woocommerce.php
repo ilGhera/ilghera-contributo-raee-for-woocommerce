@@ -13,7 +13,7 @@
  * Tested up to: 7.1
  * Requires Plugins: woocommerce
  * WC requires at least: 8.0
- * WC tested up to: 11.1.2
+ * WC tested up to: 11.2.0
  * Requires PHP: 8.0
  * Text Domain: ilghera-contributo-raee-for-woocommerce
  * Domain Path: /languages
