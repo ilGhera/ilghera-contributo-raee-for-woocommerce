@@ -4,7 +4,7 @@ Donate link: https://www.ilghera.com/
 Tags: woocommerce, raee, weee, eco-fee, electronic waste, italy
 Requires at least: 6.0
 Tested up to: 7.1
-WC tested up to: 11.2.0
+WC tested up to: 11.2.1
 Requires PHP: 8.0
 Stable tag: 1.0.5
 License: GPLv2 or later
