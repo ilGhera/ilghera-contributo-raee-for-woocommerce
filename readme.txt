@@ -123,56 +123,56 @@ Yes, you can mark a product as "Exempt from eco-fee" in the product settings.
 = 1.0.10 =
 Release Date: 26 November 2026
 
-    * Compatibility: WooCommerce 11.3.1
+* Compatibility: WooCommerce 11.3.1
 
 = 1.0.9 =
 Release Date: 19 November 2026
 
-    * Bug Fix: link al premium nella lingua dell'utente, con tracciamento
+* Bug Fix: link al premium nella lingua dell'utente, con tracciamento
 
 = 1.0.8 =
 Release Date: 12 November 2026
 
-    * Compatibility: WooCommerce 11.3.0
+* Compatibility: WooCommerce 11.3.0
 
 = 1.0.7 =
 Release Date: 5 November 2026
 
-    * Compatibility: WooCommerce 11.2.2
+* Compatibility: WooCommerce 11.2.2
 
 = 1.0.6 =
 Release Date: 15 October 2026
 
-    * Compatibility: WooCommerce 11.2.1
+* Compatibility: WooCommerce 11.2.1
 
 = 1.0.5 =
 Release Date: 8 October 2026
 
-    * Compatibility: WooCommerce 11.2.0
+* Compatibility: WooCommerce 11.2.0
 
 = 1.0.4 =
 Release Date: 24 September 2026
 
-    * Compatibility: WooCommerce 11.1.2
-    * Bug Fix: textdomain allineato allo slug del plugin (traduzioni da WordPress.org)
-    * Enhancement: sottocategoria RAEE sul prodotto per una tariffa deterministica
-    * Bug Fix: readme e tab Premium elencano solo le funzioni esistenti
+* Compatibility: WooCommerce 11.1.2
+* Bug Fix: textdomain allineato allo slug del plugin (traduzioni da WordPress.org)
+* Enhancement: sottocategoria RAEE sul prodotto per una tariffa deterministica
+* Bug Fix: readme e tab Premium elencano solo le funzioni esistenti
 
 = 1.0.3 =
 Release Date: 10 September 2026
 
-    * Compatibility: WooCommerce 11.1.0
+* Compatibility: WooCommerce 11.1.0
 
 = 1.0.2 =
 Release Date: 20 August 2026
 
-    * Compatibility: WordPress 7.1
+* Compatibility: WordPress 7.1
 
 = 1.0.1 =
 Release Date: 13 August 2026
 
-    * Compatibility: WordPress 7.0
-    * Compatibility: WooCommerce 11.0.1
+* Compatibility: WordPress 7.0
+* Compatibility: WooCommerce 11.0.1
 
 = 1.0.0 =
 * Prima versione pubblica
