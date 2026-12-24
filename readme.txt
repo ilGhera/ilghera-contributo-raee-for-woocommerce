@@ -6,7 +6,7 @@ Requires at least: 6.0
 Tested up to: 7.2
 WC tested up to: 11.4.1
 Requires PHP: 8.0
-Stable tag: 1.0.12
+Stable tag: 1.0.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,11 @@ Sì, nelle impostazioni del prodotto puoi contrassegnarlo come "Esente da contri
 8. Azione di massa per l'assegnazione della categoria
 
 == Changelog ==
+
+= 1.0.13 =
+Data di rilascio: 24 Dicembre 2026
+
+* Compatibilità: WooCommerce 11.4.1
 
 = 1.0.12 =
 Data di rilascio: 17 Dicembre 2026
