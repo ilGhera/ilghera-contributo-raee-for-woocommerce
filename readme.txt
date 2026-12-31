@@ -127,9 +127,9 @@ Yes. The fee is applied only to products that have a RAEE category. In the RAEE 
 == Changelog ==
 
 = 1.0.13 =
-Release date: December 24, 2026
+Release date: December 31, 2026
 
-* Update: compatibility with WooCommerce 11.4.1
+* Compatibility: WooCommerce 11.4.2
 
 = 1.0.12 =
 Release date: December 17, 2026
